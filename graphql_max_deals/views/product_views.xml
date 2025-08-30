@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Copyright 2024 ERPGAP/PROMPTEQUATION LDA
+    License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
+-->
+<odoo>
+
+    <record id="product_public_category_form_view" model="ir.ui.view">
+        <field name="name">product.public.category.form</field>
+        <field name="model">product.public.category</field>
+        <field name="inherit_id" ref="website_sale.product_public_category_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='website_id']" position="before">
+                <field name="website_slug"/>
+                <field name="attribute_ids"/>
+            </xpath>
+            <sheet position="inside">
+                <notebook>
+                    <page name="seo" string="SEO" groups="base.group_no_one">
+                        <group name="default_opengraph">
+                            <field name="website_meta_title" string="Meta Title"/>
+                            <field name="website_meta_description" string="Meta Description"/>
+                            <field name="website_meta_keywords" string="Meta Keywords"
+                                   help="Separate every keyword with a comma"/>
+                            <field name="website_meta_img" string="Meta Image" widget="image"/>
+                            <field name="pprint_json_ld"/>
+                        </group>
+                    </page>
+                </notebook>
+            </sheet>
+        </field>
+    </record>
+
+    <record id="product_template_form_view" model="ir.ui.view">
+        <field name="name">product.template.form</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="website_sale.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='website_id']" position="before">
+                <field name="website_slug"/>
+                <field name="recent_sales_count"/>
+            </xpath>
+            <page name="sales" position="inside">
+                <group string="Website Description" name="website_description">
+                    <field colspan="2" name="website_description" nolabel="1"/>
+                </group>
+            </page>
+            <field name="is_published" position="replace">
+                <button name="website_publish_button" type="object" class="oe_stat_button" icon="fa-globe">
+                    <field name="is_published" widget="website_publish_button"/>
+                </button>
+            </field>
+        </field>
+    </record>
+
+    <record id="product_template_only_form_view" model="ir.ui.view">
+        <field name="name">product.template.form</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_tag_ids']" position="after">
+                <field name="published_datetime"/>
+                <field name="published_hours"/>
+                <field name="has_stock" invisible="1"/>
+            </xpath>
+            <notebook position="inside">
+                <page name="seo" string="SEO">
+                    <group name="default_opengraph">
+                        <field name="website_meta_title" string="Meta Title"/>
+                        <field name="website_meta_description" string="Meta Description"/>
+                        <field name="website_meta_keywords" string="Meta Keywords"
+                               help="Separate every keyword with a comma"/>
+                        <field name="website_meta_img" string="Meta Image" widget="image"/>
+                        <field name="pprint_json_ld"/>
+                    </group>
+                </page>
+                <page name="fbt" string="Frequently Bought Together">
+                    <field name="frequently_bought_together_ids" nolabel="1">
+                        <tree>
+                            <field name="related_product_id"/>
+                            <field name="qty"/>
+                        </tree>
+                    </field>
+                </page>
+                <page name="redis_stock" string="Redis Stock">
+                    <field name="product_tmpl_redis_stock_ids" nolabel="1">
+                        <tree>
+                            <field name="website_id"/>
+                            <field name="quantity"/>
+                        </tree>
+                    </field>
+                </page>
+                <page name="product country" string="Product Country">
+                    <group>
+                        <field name="product_country_name" string="Product country name"/>
+                        <field name="product_country_img" string="Product country image" widget="image"/>
+                    </group>
+                </page>
+
+            </notebook>
+        </field>
+    </record>
+
+    <record id="product_normal_form_view" model="ir.ui.view">
+        <field name="name">product.product.form</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page name="redis_stock" string="Redis Stock">
+                    <field name="has_stock" invisible="1"/>
+                    <field name="product_redis_stock_ids" nolabel="1">
+                        <tree>
+                            <field name="website_id"/>
+                            <field name="quantity"/>
+                        </tree>
+                    </field>
+                </page>
+            </notebook>
+        </field>
+    </record>
+
+    <record id="product_tag_form_view" model="ir.ui.view">
+        <field name="name">product.tag.form</field>
+        <field name="model">product.tag</field>
+        <field name="inherit_id" ref="product.product_tag_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='color']" position="after">
+                <field name="background_color" widget="color"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
